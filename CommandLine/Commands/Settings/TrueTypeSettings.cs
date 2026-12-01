@@ -68,9 +68,11 @@ public class TrueTypeSettings : RequiredSettings
     public Int32? Year { get; set; }
 
     [CommandOption("--baseline <ROWS>")]
-    [Description("How many pixel rows sit above the baseline; the rest hang below it.")]
-    [DefaultValue(7)]
-    public Int32 Baseline { get; set; } = 7;
+    [Description("How many pixel rows sit above the baseline; the rest hang below it. auto works it out from where the letters stop.")]
+    [DefaultValue("auto")]
+    public String Baseline { get; set; } = "auto";
+
+    public Boolean IsAutoBaseline => Baseline.Equals("auto", StringComparison.OrdinalIgnoreCase);
 
     public override ValidationResult Validate()
     {
@@ -78,8 +80,8 @@ public class TrueTypeSettings : RequiredSettings
             return ValidationResult.Error("--vendor must be 1 to 4 printable ASCII characters.");
         if (!Decimal.TryParse(Version, NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out var version) || version >= 32768)
             return ValidationResult.Error("--font-version must be a number such as 1.0 or 1.2.");
-        if (Baseline is < 0 or > 8)
-            return ValidationResult.Error("--baseline must be between 0 and 8.");
+        if (!IsAutoBaseline && (!Int32.TryParse(Baseline, NumberStyles.None, CultureInfo.InvariantCulture, out var rows) || rows > 8))
+            return ValidationResult.Error("--baseline must be auto or a number of rows from 0 to 8.");
         return ValidationResult.Success();
     }
 }

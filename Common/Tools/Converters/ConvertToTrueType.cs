@@ -1,3 +1,4 @@
+using PixelWorld.Fonts;
 using PixelWorld.Formatters;
 using System;
 using System.Collections.Generic;
@@ -22,6 +23,8 @@ public static class ConvertToTrueType
             Out.Write($"Converting file {fileName} to {targetFileName}");
             var font = ByteFontFormatter.Load(fileName, charset);
             var (family, style) = SplitStyle(font.Name);
+            var baselineRow = info.BaselineRow ?? BaselineFinder.Find(font);
+            Out.Write($"Baseline: {baselineRow} rows above, {font.Height - baselineRow} below{(info.BaselineRow is null ? " (detected)" : "")}");
 
             var fontInfo = new TrueTypeFontInfo
             {
@@ -39,7 +42,7 @@ public static class ConvertToTrueType
                 VendorId = info.VendorId,
                 Version = info.Version,
                 Year = info.Year,
-                BaselineRow = info.BaselineRow,
+                BaselineRow = baselineRow,
                 Created = info.Created,
             };
 

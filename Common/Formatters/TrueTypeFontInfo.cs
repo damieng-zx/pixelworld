@@ -47,8 +47,11 @@ public class TrueTypeFontInfo
     /// <summary>The year for the copyright notice and the unique font identifier.</summary>
     public Int32 Year { get; set; } = DateTime.UtcNow.Year;
 
-    /// <summary>How many pixel rows sit above the baseline. The rest hang below it.</summary>
-    public Int32 BaselineRow { get; set; } = 7;
+    /// <summary>
+    /// How many pixel rows sit above the baseline; the rest hang below it. Left empty, it is worked out
+    /// from where the letters stop.
+    /// </summary>
+    public Int32? BaselineRow { get; set; }
 
     /// <summary>When the font was made, written to the head table.</summary>
     public DateTime Created { get; set; } = DateTime.UtcNow;

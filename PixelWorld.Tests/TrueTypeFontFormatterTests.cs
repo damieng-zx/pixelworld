@@ -134,6 +134,16 @@ public class TrueTypeFontFormatterTests
     }
 
     [Fact]
+    public void Write_WithoutBaseline_DetectsIt()
+    {
+        // The ROM letters stand on row 6, so the cell runs from one row below the baseline.
+        var detected = ReadTables(Write(LoadRomFont(), new TrueTypeFontInfo { FamilyName = "Sinclair" }));
+        var explicitRow = ReadTables(Write(LoadRomFont(), new TrueTypeFontInfo { FamilyName = "Sinclair", BaselineRow = 7 }));
+
+        Assert.Equal(explicitRow["glyf"].ToArray(), detected["glyf"].ToArray());
+    }
+
+    [Fact]
     public void Write_NamesFontWithCredits()
     {
         var info = new TrueTypeFontInfo

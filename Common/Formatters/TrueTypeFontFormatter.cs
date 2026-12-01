@@ -47,10 +47,11 @@ public static class TrueTypeFontFormatter
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(info.FamilyName);
         ValidateVendorId(info.VendorId);
-        if (info.BaselineRow < 0 || info.BaselineRow > font.Height)
+        var baselineRow = info.BaselineRow ?? BaselineFinder.Find(font);
+        if (baselineRow < 0 || baselineRow > font.Height)
             throw new ArgumentOutOfRangeException(nameof(info), $"Baseline row must be between 0 and {font.Height}.");
 
-        var glyphs = BuildGlyphs(font, info);
+        var glyphs = BuildGlyphs(font, baselineRow);
         var style = new StyleDetails(info.StyleName);
         var drawn = glyphs.Where(g => !g.IsEmpty).ToList();
         var bounds = drawn.Count == 0
@@ -78,7 +79,7 @@ public static class TrueTypeFontFormatter
         output.Write(bytes, 0, bytes.Length);
     }
 
-    private static List<OutputGlyph> BuildGlyphs(Font font, TrueTypeFontInfo info)
+    private static List<OutputGlyph> BuildGlyphs(Font font, Int32 baselineRow)
     {
         var cellAdvance = (font.Glyphs.TryGetValue(' ', out var space) ? space.Width : 8) * UnitsPerPixel;
 
@@ -98,7 +99,7 @@ public static class TrueTypeFontFormatter
 
         foreach (var (c, glyph) in drawable)
         {
-            var yShift = info.BaselineRow - glyph.Height;
+            var yShift = baselineRow - glyph.Height;
             var contours = GlyphTracer.Trace(glyph)
                 .Select(contour => contour.Select(p => (p.X * UnitsPerPixel, (p.Y + yShift) * UnitsPerPixel)).ToArray())
                 .ToList();

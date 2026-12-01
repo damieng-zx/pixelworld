@@ -33,7 +33,7 @@ public class ConvertToTrueTypeCommand : Command<TrueTypeSettings>
             VendorId = settings.Vendor,
             Version = Decimal.Parse(settings.Version, NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture),
             Year = settings.Year ?? DateTime.UtcNow.Year,
-            BaselineRow = settings.Baseline,
+            BaselineRow = settings.IsAutoBaseline ? null : Int32.Parse(settings.Baseline, CultureInfo.InvariantCulture),
         };
 
         ConvertTo.TrueType(files, Spectrum.UK, info, settings.OutputFolder);

@@ -49,7 +49,7 @@ The family name comes from the file name, and a `Bold`, `Italic` or `Bold Italic
 - `--vendor` for the four-character vendor ID (defaults to `NONE`)
 - `--font-version` (defaults to `1.0`) and `--year` (defaults to this year)
 - `--license`, `--license-url`, `--trademark` and `--description`
-- `--baseline` for how many pixel rows sit above the baseline (defaults to 7, leaving one row for descenders)
+- `--baseline` for how many pixel rows sit above the baseline. The default, `auto`, uses the row most capitals, digits and lowercase letters without descenders stop at, so the font only needs it for effects such as shadows or drips that hang below the letters.
 
 ```
 pw zxtottf "Computer.ch8" PC --author "Damien Guard" --author-url https://damieng.com --vendor ENVY
