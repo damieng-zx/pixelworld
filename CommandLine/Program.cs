@@ -43,6 +43,7 @@ internal static class Program
         config.AddCommand<ConvertToFzxCommand>("zxtofzx");
         config.AddCommand<ConvertToGbStudioCommand>("zxtogbs");
         config.AddCommand<ConvertToMsxCommand>("zxtomsx");
+        config.AddCommand<ConvertToTrueTypeCommand>("zxtottf");
         config.AddCommand<ConvertToUfoCommand>("zxtoufo");
 
         config.AddCommand<Generate6502AssemblyCommand>("6502asm");
