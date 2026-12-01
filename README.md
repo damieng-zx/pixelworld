@@ -34,6 +34,26 @@ You can also generate directly-usable files (all binary except the CPC)
 - `zxtogbs` to create a `.gbs` binary version for GameBoy Studio
 - `zxtomsx` to create a `.msx` binary version for the MSX range
 - `zxtoufo` to create a `.ufo` UFO font file for various tools and editors
+- `zxtottf` to create a `.ttf` TrueType font with each pixel traced as a square outline (see below)
+
+### TrueType fonts
+
+`zxtottf` writes the metrics the [ZX Origins](https://damieng.com/fonts/zx-origins/) fonts use: 100 units per pixel on an 800 unit em, an ascender of 700 with no descender and a line gap of 100, and Windows ascent and descent that follow the ink. Pixels are traced into square outlines, with pixels that touch at a corner joined into one shape. The Spectrum's £ and © go to their Unicode code points, and blank glyphs other than space are left out so the system falls back to another font for them.
+
+The family name comes from the file name, and a `Bold`, `Italic` or `Bold Italic` ending on it becomes the style, so `Computer Bold.ch8` is the Bold style of the Computer family. These options fill in the rest:
+
+- `--family` and `--style` to override the family and style names (a style such as `SemiBold` sets the weight too)
+- `--author` and `--author-url` for the designer
+- `--company` and `--company-url` for the manufacturer
+- `--copyright` for the copyright notice, otherwise `Copyright <year> <author or company>.`
+- `--vendor` for the four-character vendor ID (defaults to `NONE`)
+- `--font-version` (defaults to `1.0`) and `--year` (defaults to this year)
+- `--license`, `--license-url`, `--trademark` and `--description`
+- `--baseline` for how many pixel rows sit above the baseline. The default, `auto`, uses the row most capitals, digits and lowercase letters without descenders stop at, so the font only needs it for effects such as shadows or drips that hang below the letters.
+
+```
+pw zxtottf "Computer.ch8" PC --author "Damien Guard" --author-url https://damieng.com --vendor ENVY
+```
 
 ### Source generation
 

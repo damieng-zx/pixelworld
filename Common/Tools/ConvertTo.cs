@@ -1,4 +1,5 @@
-﻿using PixelWorld.Tools.Converters;
+﻿using PixelWorld.Formatters;
+using PixelWorld.Tools.Converters;
 using System;
 using System.Collections.Generic;
 
@@ -8,6 +9,9 @@ public static class ConvertTo
 {
     public static void Ufo(List<String> fileNames, IReadOnlyDictionary<Int32, Char> sourceCharset, String outputFolder)
         => ConvertToUfo.Convert(fileNames, sourceCharset, outputFolder);
+
+    public static void TrueType(List<String> fileNames, IReadOnlyDictionary<Int32, Char> sourceCharset, TrueTypeFontInfo info, String outputFolder)
+        => ConvertToTrueType.Convert(fileNames, sourceCharset, info, outputFolder);
 
     public static void Atari8(List<String> fileNames, IReadOnlyDictionary<Int32, Char> sourceCharset, String outputFolder, String templatePath)
         => ConvertToAtari8.Convert(fileNames, sourceCharset, outputFolder, templatePath);
